@@ -139,6 +139,11 @@ label.row#dctop{align-items:center;padding:6px 10px;border:1px solid var(--gold)
 header{padding-top:30px}
 #ctl{position:absolute;top:5px;inset-inline-end:8px;gap:5px}
 #ctl button{width:30px;height:24px;padding:0;font-size:.7rem;font-weight:700}
+#auth{display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding:8px 12px;font-size:.8rem}
+#auth b,#auth small,#auth #amsg{width:100%}
+#auth small{font-size:.65rem;color:var(--mut);line-height:1.5}
+#auth input{flex:1 1 130px;min-width:0;font:inherit;color:var(--fg);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:3px 8px}
+#auth button{font:inherit;color:var(--fg);background:var(--bg);border:1px solid var(--gold);border-radius:8px;padding:2px 12px}
 </style>
 </head>
 <body>
@@ -157,6 +162,7 @@ header{padding-top:30px}
 
 <section id="home">
 <div id="liturgy"></div>
+<div class="card" id="auth"></div>
 <div class="card" id="noteBox"><h2>📝 تأملي</h2><textarea id="note" rows="2"></textarea><div class="mut" id="sync"></div></div>
 <div class="card" id="saying"></div>
 <div class="card top"><div class="ring" id="ring"><b id="pct"></b></div><div class="grow">
@@ -168,12 +174,13 @@ header{padding-top:30px}
 <div class="card"><h2>الخطة</h2><select id="month" aria-label="الفترة"></select><div id="list"></div></div>
 <div class="card"><div>تاريخ البداية: <input type="date" id="start"></div>
 <label class="row" style="border:0"><input type="checkbox" id="dc"><span>أضف الأسفار القانونية الثانية <span class="mut">(طوبيا، يهوديت، المكابيين…)</span></span></label>
-<div class="mut">تقدمك بيتحفظ على الجهاز ده بس.</div></div>
+<div class="mut">تقدمك بيتحفظ على الجهاز، ولو سجلت دخول بيتحفظ في حسابك.</div></div>
 </section>
 <section id="notes" hidden><div id="nlist"></div></section>
 <section id="dash" hidden><div class="card"><h2>الأوسمة</h2><div id="badges"></div></div><div class="tiles" id="kpi"></div><div class="card"><h2>تقدم الأسفار</h2><div id="books"></div></div></section>
 </main>
 <div id="party" hidden><div class="card"><div id="pbody"></div><button class="big" id="pclose">تمام</button></div></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.57.4/dist/umd/supabase.js"></script>
 <script>
 const P=s=>s.split(',').map(x=>{const[n,c]=x.split(':');return[n,+c]});
 function books(dc){
@@ -235,7 +242,7 @@ const save=()=>{S.ts=Date.now();try{localStorage.setItem('bible365',JSON.stringi
 const date=i=>{const d=new Date(S.start+'T12:00');d.setDate(d.getDate()+i);return d};
 const fmt=d=>d.toLocaleDateString(loc(),{weekday:'short',day:'numeric',month:'long'});
 const ENN="Genesis,Exodus,Leviticus,Numbers,Deuteronomy,Joshua,Judges,Ruth,1 Samuel,2 Samuel,1 Kings,2 Kings,1 Chronicles,2 Chronicles,Ezra,Nehemiah,Tobit,Judith,Esther,Job,Psalms,Proverbs,Ecclesiastes,Song of Songs,Wisdom,Sirach,Isaiah,Jeremiah,Lamentations,Baruch,Ezekiel,Daniel,Hosea,Joel,Amos,Obadiah,Jonah,Micah,Nahum,Habakkuk,Zephaniah,Haggai,Zechariah,Malachi,1 Maccabees,2 Maccabees,Matthew,Mark,Luke,John,Acts,Romans,1 Corinthians,2 Corinthians,Galatians,Ephesians,Philippians,Colossians,1 Thessalonians,2 Thessalonians,1 Timothy,2 Timothy,Titus,Philemon,Hebrews,James,1 Peter,2 Peter,1 John,2 John,3 John,Jude,Revelation".split(','),ENS="Creation, the fall, Cain and Abel~Noah and the flood~Noah’s line and Babel~God calls Abraham~Sodom and Isaac~Isaac, Jacob and Esau~Jacob with Laban~Jacob returns to Esau~Joseph rises in Egypt~Jacob’s family moves to Egypt/Slavery and Moses’ call~The ten plagues~Passover and the sea~Manna and the Ten Commandments~Covenant laws~Tabernacle instructions~The golden calf and renewal~The tabernacle is built/Sacrifices and offerings~Priests are consecrated~Purity and Atonement Day~Holiness laws~Feasts, blessings and vows/Census and camp order~Complaints, spies and wandering~Toward Moab; Balaam~New census and land shares/Moses recalls the journey~Commandments and love of God~Laws for life in the land~Blessing, curse and covenant~Moses’ farewell and death/Crossing the Jordan; Jericho~Taking the land~Dividing the land~Joshua’s last words/Falling away; first judges~Gideon~Abimelech and Jephthah~Samson~Chaos in Israel/Ruth’s loyalty and marriage to Boaz/Samuel and the ark~Saul, the first king~David and Goliath~David flees Saul~Saul’s end/King David and God’s covenant~David’s sin and repentance~Absalom’s revolt~David’s later reign/Solomon’s wisdom~Building the temple~Solomon’s glory and fall~The kingdom splits~Elijah and Ahab/Elijah taken up; Elisha’s miracles~Kings of Israel and Judah~Samaria falls; Hezekiah~Josiah and the exile/Genealogies~David’s reign~David prepares the temple/Solomon and the temple~Kings of Judah~Reforms and exile/Return and rebuilding~Ezra’s reforms/Rebuilding Jerusalem’s wall~Reading the Law; covenant renewed/Tobias and the angel Raphael/Holofernes’ threat~Judith saves her people/Esther saves her people~Additions to Esther/Job is tested~Debate on suffering~Elihu speaks~God answers and restores Job/Cries for help and trust~The Shepherd and forgiveness~Thirst for God; repentance~God’s justice and history~The Lord reigns~Thanksgiving and Hallel~Praise of God’s word~Songs of ascents~Closing praise/A call to wisdom~Proverbs for daily life~More of Solomon and Agur~The excellent wife/Searching for life’s meaning/A song of love/Righteousness and immortality~Seeking wisdom~Wisdom in history/Fear of the Lord and wisdom~Advice for living~Praise of the fathers/Judah warned; Isaiah’s vision~Immanuel, Prince of Peace~Oracles on nations~Warning, hope, Hezekiah~Comfort and the Suffering Servant~New Jerusalem and creation/Jeremiah’s call and warnings~Kings and false prophets~The new covenant~Jerusalem falls~Oracles on nations/Mourning Jerusalem, hoping in mercy/Repentance of the exiles/The vision of God’s glory~Judgment on Jerusalem~Oracles on nations~The Shepherd and dry bones~The new temple/Faithfulness in Babylon~Visions of kingdoms~Susanna and the dragon/God’s love for an unfaithful people/The day of the Lord; the Spirit/A cry for justice/Judgment on Edom/Jonah, the fish and Nineveh/Justice, mercy and Bethlehem/The fall of Nineveh/The righteous live by faith/The day of the Lord and hope/Finish the temple/Visions of return~The coming King/God’s plea; Elijah promised/The Maccabean revolt~Jonathan and Simon/Persecution, martyrs, Judas’ victory/Birth and baptism of Jesus~Sermon on the Mount~Miracles; disciples sent~Kingdom parables~Feeding crowds; Transfiguration~The road to Jerusalem~Signs of the end~Cross and resurrection/Jesus’ ministry and miracles~The way to the cross~Passion and resurrection/Births of John and Jesus~Ministry in Galilee~Good Samaritan, prodigal son~Entering Jerusalem~Cross and resurrection/The Word became flesh~Bread of life, light of the world~Raising Lazarus~Farewell discourse~Cross and resurrection/Ascension and Pentecost~Stephen; Saul converted~Gentiles; first journey~Paul’s journeys~Paul’s arrest and voyage to Rome/Sin and justification by faith~Life in the Spirit~Israel and the nations~Christian living/Fixing church problems~Gifts, love, resurrection/Comfort, ministry and giving/Freedom in Christ/The church, Christ’s body/Joy in the Lord/The supremacy of Christ/Standing firm, awaiting the Lord/Patience before His coming/Charge to a minister/Paul’s last charge/Ordering the church/Forgiving Onesimus/Christ our great High Priest~Heroes of faith/Faith that works/Hope in suffering/Beware false teachers/God is love and light/Abide in truth/Welcome God’s workers/Contend for the faith/Letters to seven churches~Throne, seals and trumpets~Conflict and Babylon’s fall~Christ wins; new heaven".split('/');
-const MAP=new Map(Object.entries({"📖 القراءة": "📖 Reading", "📊 لوحة المتابعة": "📊 Dashboard", "الكتاب المقدس في سنة": "Bible in a Year", "إنجازك كل": "Every", "تقدم الأسفار": "Book progress", "الخطة": "Plan", "تاريخ البداية:": "Start date:", "أضف الأسفار القانونية الثانية": "Add deuterocanonical books", "(ليها تقدم محفوظ لوحدها)": "(progress saved separately)", "تقدمك بيتحفظ على الجهاز ده بس.": "Progress is saved on this device only.", "📖 قراءة النهارده": "📖 Today’s reading", "فترة الخطة خلصت": "The plan period is over", "الأسفار القانونية الثانية": "Deuterocanon", "العهد القديم": "Old Testament", "العهد الجديد": "New Testament", "أيام ورا بعض": "day streak", "يوم من 365": "of 365 days", "أصحاح من": "chapters of", "أيام متأخرة": "days behind", "أسفار خلصت": "books done", "أسفار شغال فيها": "in progress", "أصحاح فاضل": "chapters left", "الالتزام بالخطة": "on plan", "أصحاح في اليوم عشان تخلص في ميعادك": "chapters/day to finish", "ميعاد الختام المتوقع": "expected finish", "هتبدأ بعد": "Starts in", "الأيام": "Days", "الفترة": "Period", "أصحاح": "chapters", "من": "of", "إلى": "to", "، ثم": ", then"}));
+const MAP=new Map(Object.entries({"📖 القراءة": "📖 Reading", "📊 لوحة المتابعة": "📊 Dashboard", "الكتاب المقدس في سنة": "Bible in a Year", "إنجازك كل": "Every", "تقدم الأسفار": "Book progress", "الخطة": "Plan", "تاريخ البداية:": "Start date:", "أضف الأسفار القانونية الثانية": "Add deuterocanonical books", "(ليها تقدم محفوظ لوحدها)": "(progress saved separately)", "تقدمك بيتحفظ على الجهاز، ولو سجلت دخول بيتحفظ في حسابك.": "Progress is saved on this device, and to your account if you sign in.", "📖 قراءة النهارده": "📖 Today’s reading", "فترة الخطة خلصت": "The plan period is over", "الأسفار القانونية الثانية": "Deuterocanon", "العهد القديم": "Old Testament", "العهد الجديد": "New Testament", "أيام ورا بعض": "day streak", "يوم من 365": "of 365 days", "أصحاح من": "chapters of", "أيام متأخرة": "days behind", "أسفار خلصت": "books done", "أسفار شغال فيها": "in progress", "أصحاح فاضل": "chapters left", "الالتزام بالخطة": "on plan", "أصحاح في اليوم عشان تخلص في ميعادك": "chapters/day to finish", "ميعاد الختام المتوقع": "expected finish", "هتبدأ بعد": "Starts in", "الأيام": "Days", "الفترة": "Period", "أصحاح": "chapters", "من": "of", "إلى": "to", "، ثم": ", then"}));
 Object.keys(SM).forEach((k,i)=>{MAP.set(k,ENN[i]);const e=ENS[i].split('~');SM[k].split(';').forEach((p,j)=>MAP.set(p.split('|')[1],e[j]))});
 const makeRX=()=>new RegExp('(?<![\\u0621-\\u0652])('+[...MAP.keys()].sort((a,b)=>b.length-a.length).map(k=>k.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).join('|')+')(?![\\u0621-\\u0652])','g');
 let RX=makeRX();
@@ -244,7 +251,7 @@ function paint(){
 const en=S.lang==='en',h=document.documentElement;h.lang=en?'en':'ar';h.dir=en?'ltr':'rtl';
 if(S.theme)h.dataset.theme=S.theme;
 const w=document.createTreeWalker(document.body,4);let n;
-while(n=w.nextNode()){if(n.parentElement.closest('blockquote,#ctl,#liturgy,#saying,#nlist,textarea,script'))continue;
+while(n=w.nextNode()){if(n.parentElement.closest('blockquote,#ctl,#liturgy,#saying,#auth,#nlist,textarea,script'))continue;
 if(n._out!==n.nodeValue)n._ar=n.nodeValue;
 n.nodeValue=en?n._ar.replace(/^\s*من (?=\D)/,'From ').replace(/يوم (?=\d)/g,'Day ').replace(/(\d) يوم/g,'$1 days').replace(/، ثم /g,', then ').replace(RX,m=>MAP.get(m)):n._ar;n._out=n.nodeValue}
 $('lang').textContent=en?'ع':'EN';$('theme').textContent=dark()?'☀️':'🌙'}
@@ -293,12 +300,41 @@ $('liturgy').innerHTML=`<b>⛪ ${c.day} ${CM[c.m-1][i]} ${c.cy} · ${c.tune[i]}<
 const q=Q[Math.floor(Date.UTC(now.getFullYear(),now.getMonth(),now.getDate())/864e5)%Q.length];
 $('saying').innerHTML=`🕊️ «${q[i*2]}»<cite>${q[i*2+1]}</cite>`;
 }
-let ref=null,chain=Promise.resolve();
-function push(){if(ref){const c=JSON.parse(JSON.stringify(S));chain=chain.then(()=>ref.set(c)).then(()=>sync('☁️ تقدمك متزامن'),()=>sync('⚠️ المزامنة فشلت، محفوظ على الجهاز'))}}
-function sync(m){$('sync').textContent=m;paint()}
-async function cloud(){try{const db=await window.claude?.use('db'),u=await window.claude?.use('user');if(!db||!u)return;const r=db.doc('data/users/'+await u.id());
-r.onSnapshot(n=>{if(n.metadata?.fromCache)return;const first=!ref;ref=r;const d=n.exists?n.data():null;
-if(d&&(d.ts||0)>(S.ts||0)){Object.assign(S,JSON.parse(JSON.stringify(d)));try{localStorage.setItem('bible365',JSON.stringify(S))}catch(e){}render()}else if(first&&S.ts&&(!d||S.ts>d.ts))push();if(first)sync('☁️ تقدمك متزامن')},()=>sync('⚠️ المزامنة مش متاحة'))}catch(e){}}
+let sb=null,user=null,msg='',tmr=null;
+const tr=(a,e)=>S.lang==='en'?e:a;
+const keep=()=>{try{localStorage.setItem('bible365',JSON.stringify(S))}catch(e){}};
+const say=m=>{msg=m;const x=$('amsg');if(x)x.textContent=m};
+function push(){if(!sb||!user)return;clearTimeout(tmr);tmr=setTimeout(upload,800)}
+async function upload(){const data=JSON.parse(JSON.stringify(S));delete data.notes;
+let ch=0;DAYS.forEach((d,i)=>d[0].forEach((c,j)=>{if(isRead(i,j))ch++}));
+const{error}=await sb.from('progress').upsert({user_id:user.id,name:user.user_metadata?.name||null,days_done:S.done[K()].length,chapters_done:ch,data,updated_at:new Date().toISOString()});
+say(error?tr('⚠️ المزامنة فشلت، محفوظ على الجهاز','⚠️ Sync failed; saved on this device'):tr('☁️ تقدمك محفوظ','☁️ Progress saved'))}
+async function signedIn(u){user=u;authUI();
+const{data,error}=await sb.from('progress').select('data').eq('user_id',u.id).maybeSingle();
+if(error){say(tr('⚠️ معرفناش نجيب تقدمك','⚠️ Could not load your progress'));return}
+const r=data?.data,other=S.uid&&S.uid!==u.id;
+if(other){S.done={a:[],b:[]};S.ch={a:{},b:{}};S.notes={};S.seen=[];S.cu=null;S.ts=0}
+if(r&&(other||(r.ts||0)>(S.ts||0)||S.uid!==u.id&&r.ts)){const notes=S.notes;Object.assign(S,r);S.notes=notes}
+S.uid=u.id;keep();render();push()}
+function authUI(){const b=$('auth');if(!b||!sb){if(b)b.hidden=true;return}
+const sig=(user?user.id:'-')+S.lang;if(b.dataset.sig===sig)return;b.dataset.sig=sig;b.textContent='';
+const el=(t,o={})=>Object.assign(document.createElement(t),o);
+const note=el('small',{textContent:tr('لو سجلت، إيميلك واسمك وتقدمك بيظهروا لصاحب الموقع. تأملاتك بتفضل على جهازك.','If you sign in, the site owner can see your email, name and progress. Reflections stay on your device.')});
+const m=el('div',{id:'amsg',textContent:msg});
+if(user){const out=el('button',{textContent:tr('خروج','Sign out')}),del=el('button',{textContent:tr('امسح تقدمي من السيرفر','Delete my online progress')});
+out.onclick=async()=>{await sb.auth.signOut();user=null;say('');authUI()};
+let sure=false;del.onclick=async()=>{if(!sure){sure=true;del.textContent=tr('دوس تاني للتأكيد','Tap again to confirm');return}
+clearTimeout(tmr);const{error}=await sb.from('progress').delete().eq('user_id',user.id);if(error){say('⚠️ '+error.message);return}await sb.auth.signOut();user=null;say(tr('اتمسح تقدمك من السيرفر','Online progress deleted'));authUI()};
+b.append(el('b',{textContent:'👤 '+(user.user_metadata?.name||user.email)}),out,del,m,note);return}
+const name=el('input',{placeholder:tr('اسمك (للحساب الجديد)','Name (new account)')}),mail=el('input',{type:'email',placeholder:tr('الإيميل','Email'),dir:'ltr'}),pass=el('input',{type:'password',placeholder:tr('باسورد (6 على الأقل)','Password (6+)'),dir:'ltr'});
+const go=el('button',{textContent:tr('دخول','Sign in')}),neu=el('button',{textContent:tr('حساب جديد','New account')});
+const run=async create=>{const email=mail.value.trim(),password=pass.value;if(!email||password.length<6){say(tr('اكتب الإيميل وباسورد 6 حروف على الأقل','Enter email and a 6+ character password'));return}
+say('…');const{data,error}=create?await sb.auth.signUp({email,password,options:{data:{name:name.value.trim()}}}):await sb.auth.signInWithPassword({email,password});
+if(error){say('⚠️ '+error.message);return}if(!data.session){say(tr('افتح إيميلك وأكد الحساب','Check your email to confirm'));return}say('');signedIn(data.user)};
+go.onclick=()=>run(false);neu.onclick=()=>run(true);
+b.append(el('b',{textContent:tr('👤 احفظ تقدمك (اختياري)','👤 Save your progress (optional)')}),mail,pass,name,go,neu,m,note)}
+async function cloud(){if(!window.supabase)return;sb=window.supabase.createClient('https://prdntgaatybbhihxxhpl.supabase.co','sb_publishable_GvRCoZAxm_TlXm04jEas-g_SYeYs5lE');authUI();
+const{data}=await sb.auth.getSession();if(data.session)signedIn(data.session.user)}
 const key=()=>{const n=new Date();return n.getFullYear()+'-'+String(n.getMonth()+1).padStart(2,'0')+'-'+String(n.getDate()).padStart(2,'0')};
 let DAYS,CUR=0;
 const K=()=>S.dc?'b':'a';
@@ -403,7 +439,7 @@ const MM=months();if(month===null)month=Math.max(0,MM.findIndex(g=>g.k===ym(date
 $('month').innerHTML=MM.map((g,m)=>`<option value="${m}" ${m===month?'selected':''}>${mname(g.ids[0])}</option>`).join('');
 let h='';for(const i of MM[month].ids)h+=row(i,i===t?'today':'');
 $('list').innerHTML=h;
-$('start').value=S.start;$('dc').checked=S.dc;more(days,done,t);paint();extra();
+$('start').value=S.start;$('dc').checked=S.dc;more(days,done,t);paint();extra();authUI();
 }
 document.addEventListener('change',e=>{const x=e.target;
 if(x.dataset.i){const k=S.dc?'b':'a',s=new Set(S.done[k]);x.checked?s.add(+x.dataset.i):s.delete(+x.dataset.i);S.done[k]=[...s]}
@@ -415,7 +451,7 @@ $('cols').addEventListener('click',e=>{const b=e.target.closest('button');if(b){
 $('theme').onclick=()=>{S.theme=dark()?'light':'dark';save();render()};
 $('lang').onclick=()=>{S.lang=S.lang==='en'?'ar':'en';save();render()};
 setup();
-render();
+render();cloud();
 function tab(){const h=['#dash','#notes'].includes(location.hash)?location.hash:'#home';for(const x of['home','dash','notes'])$(x).hidden=h!=='#'+x;document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('on',a.hash===h))}
 addEventListener('hashchange',tab);tab();
 </script>
