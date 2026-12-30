@@ -144,10 +144,13 @@ header{padding-top:30px}
 #auth small{font-size:.65rem;color:var(--mut);line-height:1.5}
 #auth input{flex:1 1 130px;min-width:0;font:inherit;color:var(--fg);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:3px 8px}
 #auth button{font:inherit;color:var(--fg);background:var(--bg);border:1px solid var(--gold);border-radius:8px;padding:2px 12px}
-#adm{width:100%;border-top:1px solid var(--line);padding-top:6px}
+#adm{font-size:.8rem}
+nav a[hidden]{display:none}
 .urow{display:flex;flex-wrap:wrap;justify-content:space-between;border-bottom:1px solid var(--line);padding:4px 0}
-#auth .urow b{width:auto;color:var(--gold)}
+.urow b{width:auto;color:var(--gold)}
 #auth .urow small{width:100%}
+#admin[hidden]{display:none}
+.urow small{width:100%;color:var(--mut)}
 </style>
 </head>
 <body>
@@ -162,7 +165,7 @@ header{padding-top:30px}
 <h1>الكتاب المقدس في سنة</h1>
 <blockquote id="verse"></blockquote>
 </header>
-<nav><a href="#home">📖 القراءة</a><a href="#dash">📊 لوحة المتابعة</a><a href="#notes">📝 تأملاتي</a></nav>
+<nav><a href="#home">📖 القراءة</a><a href="#dash">📊 لوحة المتابعة</a><a href="#notes">📝 تأملاتي</a><a href="#admin" id="admtab" hidden></a></nav>
 
 <section id="home">
 <div id="liturgy"></div>
@@ -180,6 +183,7 @@ header{padding-top:30px}
 <label class="row" style="border:0"><input type="checkbox" id="dc"><span>أضف الأسفار القانونية الثانية <span class="mut">(طوبيا، يهوديت، المكابيين…)</span></span></label>
 <div class="mut">تقدمك بيتحفظ على الجهاز، ولو سجلت دخول بيتحفظ في حسابك.</div></div>
 </section>
+<section id="admin" class="card" hidden></section>
 <section id="notes" hidden><div id="nlist"></div></section>
 <section id="dash" hidden><div class="card"><h2>الأوسمة</h2><div id="badges"></div></div><div class="tiles" id="kpi"></div><div class="card"><h2>تقدم الأسفار</h2><div id="books"></div></div></section>
 </main>
@@ -255,7 +259,7 @@ function paint(){
 const en=S.lang==='en',h=document.documentElement;h.lang=en?'en':'ar';h.dir=en?'ltr':'rtl';
 if(S.theme)h.dataset.theme=S.theme;
 const w=document.createTreeWalker(document.body,4);let n;
-while(n=w.nextNode()){if(n.parentElement.closest('blockquote,#ctl,#liturgy,#saying,#auth,#nlist,textarea,script'))continue;
+while(n=w.nextNode()){if(n.parentElement.closest('blockquote,#ctl,#liturgy,#saying,#auth,#admin,#admtab,#nlist,textarea,script'))continue;
 if(n._out!==n.nodeValue)n._ar=n.nodeValue;
 n.nodeValue=en?n._ar.replace(/^\s*من (?=\D)/,'From ').replace(/يوم (?=\d)/g,'Day ').replace(/(\d) يوم/g,'$1 days').replace(/، ثم /g,', then ').replace(RX,m=>MAP.get(m)):n._ar;n._out=n.nodeValue}
 $('lang').textContent=en?'ع':'EN';$('theme').textContent=dark()?'☀️':'🌙'}
@@ -321,20 +325,21 @@ if(other){S.done={a:[],b:[]};S.ch={a:{},b:{}};S.notes={};S.seen=[];S.cu=null;S.t
 if(r&&(other||(r.ts||0)>(S.ts||0)||S.uid!==u.id&&r.ts)){const notes=S.notes;Object.assign(S,r);S.notes=notes}
 S.uid=u.id;keep();render();push()}
 async function admin(){const{data,error}=await sb.rpc('admin_report');if(error||!data?.length||!user)return;
-$('adm')?.remove();const box=document.createElement('div');box.id='adm';
+$('adm')?.remove();$('admtab').hidden=false;$('admtab').textContent=tr('📋 المسجلين','📋 Users');const box=document.createElement('div');box.id='adm';
 const h=document.createElement('b');h.textContent=tr('📋 المسجلين: ','📋 Registered: ')+data.length;box.append(h);
 for(const r of data){const d=document.createElement('div');d.className='urow';const a=document.createElement('span'),b=document.createElement('b'),c=document.createElement('small');
 a.textContent=r.name||r.email;b.textContent=(r.pct??0)+'%';c.textContent=r.email+' · '+(r.days??0)+tr(' يوم · آخر تحديث ',' days · updated ')+(r.seen_at||'—');d.append(a,b,c);box.append(d)}
-$('auth').append(box)}
+$('admin').append(box)}
+function noadmin(){$('adm')?.remove();$('admtab').hidden=true;if(location.hash==='#admin')location.hash='#home'}
 function authUI(){const b=$('auth');if(!b||!sb){if(b)b.hidden=true;return}
 const sig=(user?user.id:'-')+S.lang;if(b.dataset.sig===sig)return;b.dataset.sig=sig;b.textContent='';
 const el=(t,o={})=>Object.assign(document.createElement(t),o);
 const note=el('small',{textContent:tr('لو سجلت، إيميلك واسمك وتقدمك بيظهروا لصاحب الموقع. تأملاتك بتفضل على جهازك.','If you sign in, the site owner can see your email, name and progress. Reflections stay on your device.')});
 const m=el('div',{id:'amsg',textContent:msg});
 if(user){const out=el('button',{textContent:tr('خروج','Sign out')}),del=el('button',{textContent:tr('امسح تقدمي من السيرفر','Delete my online progress')});
-out.onclick=async()=>{await sb.auth.signOut();user=null;say('');authUI()};
+out.onclick=async()=>{await sb.auth.signOut();user=null;noadmin();say('');authUI()};
 let sure=false;del.onclick=async()=>{if(!sure){sure=true;del.textContent=tr('دوس تاني للتأكيد','Tap again to confirm');return}
-clearTimeout(tmr);const{error}=await sb.from('progress').delete().eq('user_id',user.id);if(error){say('⚠️ '+error.message);return}await sb.auth.signOut();user=null;say(tr('اتمسح تقدمك من السيرفر','Online progress deleted'));authUI()};
+clearTimeout(tmr);const{error}=await sb.from('progress').delete().eq('user_id',user.id);if(error){say('⚠️ '+error.message);return}await sb.auth.signOut();user=null;noadmin();say(tr('اتمسح تقدمك من السيرفر','Online progress deleted'));authUI()};
 b.append(el('b',{textContent:'👤 '+(user.user_metadata?.name||user.email)}),out,del,m,note);admin();return}
 const name=el('input',{placeholder:tr('اسمك (للحساب الجديد)','Name (new account)')}),mail=el('input',{type:'email',placeholder:tr('الإيميل','Email'),dir:'ltr'}),pass=el('input',{type:'password',placeholder:tr('باسورد (6 على الأقل)','Password (6+)'),dir:'ltr'});
 const go=el('button',{textContent:tr('دخول','Sign in')}),neu=el('button',{textContent:tr('حساب جديد','New account')});
@@ -462,7 +467,7 @@ $('theme').onclick=()=>{S.theme=dark()?'light':'dark';save();render()};
 $('lang').onclick=()=>{S.lang=S.lang==='en'?'ar':'en';save();render()};
 setup();
 render();cloud();
-function tab(){const h=['#dash','#notes'].includes(location.hash)?location.hash:'#home';for(const x of['home','dash','notes'])$(x).hidden=h!=='#'+x;document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('on',a.hash===h))}
+function tab(){const h=['#dash','#notes','#admin'].includes(location.hash)?location.hash:'#home';for(const x of['home','dash','notes','admin'])$(x).hidden=h!=='#'+x;document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('on',a.hash===h))}
 addEventListener('hashchange',tab);tab();
 </script>
 </body>
