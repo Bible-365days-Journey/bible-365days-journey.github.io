@@ -144,6 +144,10 @@ header{padding-top:30px}
 #auth small{font-size:.65rem;color:var(--mut);line-height:1.5}
 #auth input{flex:1 1 130px;min-width:0;font:inherit;color:var(--fg);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:3px 8px}
 #auth button{font:inherit;color:var(--fg);background:var(--bg);border:1px solid var(--gold);border-radius:8px;padding:2px 12px}
+#adm{width:100%;border-top:1px solid var(--line);padding-top:6px}
+.urow{display:flex;flex-wrap:wrap;justify-content:space-between;border-bottom:1px solid var(--line);padding:4px 0}
+#auth .urow b{width:auto;color:var(--gold)}
+#auth .urow small{width:100%}
 </style>
 </head>
 <body>
@@ -316,6 +320,12 @@ const r=data?.data,other=S.uid&&S.uid!==u.id;
 if(other){S.done={a:[],b:[]};S.ch={a:{},b:{}};S.notes={};S.seen=[];S.cu=null;S.ts=0}
 if(r&&(other||(r.ts||0)>(S.ts||0)||S.uid!==u.id&&r.ts)){const notes=S.notes;Object.assign(S,r);S.notes=notes}
 S.uid=u.id;keep();render();push()}
+async function admin(){const{data,error}=await sb.rpc('admin_report');if(error||!data?.length||!user)return;
+$('adm')?.remove();const box=document.createElement('div');box.id='adm';
+const h=document.createElement('b');h.textContent=tr('📋 المسجلين: ','📋 Registered: ')+data.length;box.append(h);
+for(const r of data){const d=document.createElement('div');d.className='urow';const a=document.createElement('span'),b=document.createElement('b'),c=document.createElement('small');
+a.textContent=r.name||r.email;b.textContent=(r.pct??0)+'%';c.textContent=r.email+' · '+(r.days??0)+tr(' يوم · آخر تحديث ',' days · updated ')+(r.seen_at||'—');d.append(a,b,c);box.append(d)}
+$('auth').append(box)}
 function authUI(){const b=$('auth');if(!b||!sb){if(b)b.hidden=true;return}
 const sig=(user?user.id:'-')+S.lang;if(b.dataset.sig===sig)return;b.dataset.sig=sig;b.textContent='';
 const el=(t,o={})=>Object.assign(document.createElement(t),o);
@@ -325,7 +335,7 @@ if(user){const out=el('button',{textContent:tr('خروج','Sign out')}),del=el('
 out.onclick=async()=>{await sb.auth.signOut();user=null;say('');authUI()};
 let sure=false;del.onclick=async()=>{if(!sure){sure=true;del.textContent=tr('دوس تاني للتأكيد','Tap again to confirm');return}
 clearTimeout(tmr);const{error}=await sb.from('progress').delete().eq('user_id',user.id);if(error){say('⚠️ '+error.message);return}await sb.auth.signOut();user=null;say(tr('اتمسح تقدمك من السيرفر','Online progress deleted'));authUI()};
-b.append(el('b',{textContent:'👤 '+(user.user_metadata?.name||user.email)}),out,del,m,note);return}
+b.append(el('b',{textContent:'👤 '+(user.user_metadata?.name||user.email)}),out,del,m,note);admin();return}
 const name=el('input',{placeholder:tr('اسمك (للحساب الجديد)','Name (new account)')}),mail=el('input',{type:'email',placeholder:tr('الإيميل','Email'),dir:'ltr'}),pass=el('input',{type:'password',placeholder:tr('باسورد (6 على الأقل)','Password (6+)'),dir:'ltr'});
 const go=el('button',{textContent:tr('دخول','Sign in')}),neu=el('button',{textContent:tr('حساب جديد','New account')});
 const run=async create=>{const email=mail.value.trim(),password=pass.value;if(!email||password.length<6){say(tr('اكتب الإيميل وباسورد 6 حروف على الأقل','Enter email and a 6+ character password'));return}
