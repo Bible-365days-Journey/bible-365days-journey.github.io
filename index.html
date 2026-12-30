@@ -1,0 +1,423 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>الكتاب المقدس في سنة</title>
+<meta name="claude:search" content="خطة 365 يوم لقراءة الكتاب المقدس كله مع تراكر ونسبة إنجاز. الأصحاحات ورا بعض بالترتيب من التكوين للرؤيا. Bible in a year reading tracker in Arabic.">
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#f5efe2;--card:#fffdf8;--fg:#2a2118;--mut:#7d705e;--ac:#7c2d3a;--gold:#b88a2e;--line:#eadfc8;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#11131c;--card:#1b1e2b;--fg:#f1e9d8;--mut:#a9a091;--ac:#e29a8d;--gold:#e0b65c;--line:#31344a}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#11131c;--card:#1b1e2b;--fg:#f1e9d8;--mut:#a9a091;--ac:#e29a8d;--gold:#e0b65c;--line:#31344a}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.7 Cairo,system-ui,sans-serif}
+main{max-width:620px;margin:auto;padding:14px}
+header{background:linear-gradient(160deg,#1d2142,#5a2338);color:#fbefd2;border-radius:24px;text-align:center;padding:14px 14px 18px;margin-bottom:12px}
+header svg{width:100%;max-width:300px}
+h1{font:700 1.9rem/1.4 Amiri,serif;margin:0;color:#f3cf7a}
+blockquote{margin:8px 0 0;font:1.2rem/2 Amiri,serif}
+cite{display:block;font:normal .8rem Cairo,sans-serif;color:#e0b65c}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px;margin-bottom:12px;box-shadow:0 4px 14px #0000000d}
+h2{font:700 1.2rem Amiri,serif;margin:0 0 8px;color:var(--gold)}
+.top{display:flex;gap:14px;align-items:center}
+.ring{width:120px;height:120px;flex:none;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--gold) calc(var(--p)*1%),var(--line) 0)}
+.ring b{width:94px;height:94px;border-radius:50%;background:var(--card);display:grid;place-items:center;font-size:1.4rem}
+.grow{flex:1;min-width:0}
+.bar{height:8px;background:var(--line);border-radius:9px;overflow:hidden;margin-bottom:8px}
+.bar i{display:block;height:100%;background:var(--gold)}
+.tiles{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-bottom:12px}
+.tiles .card{margin:0;text-align:center}
+.tiles b{display:block;font-size:1.6rem;color:var(--ac)}
+.cols{display:flex;gap:3px}
+.cols button{flex:1;min-width:0;padding:2px 0;border:1px solid transparent;border-radius:8px;background:none;color:var(--mut);font:inherit}
+.cols button.sel{border-color:var(--gold);color:var(--fg)}
+.cols small{display:block;font-size:.6rem}
+.cols span{display:flex;align-items:flex-end;height:80px;margin:0 2px;background:var(--line);border-radius:5px;overflow:hidden}
+.cols i{width:100%;background:var(--gold)}
+.mut{color:var(--mut);font-size:.85rem}
+input[type=date],select{font:inherit;color:var(--fg);background:var(--card);border:1px solid var(--line);border-radius:10px;padding:4px 8px;max-width:100%}
+label.row{display:flex;gap:10px;padding:10px 6px;border-bottom:1px solid var(--line)}
+label.row input{width:24px;height:24px;accent-color:var(--gold);flex:none;margin-top:4px}
+label.row:has(:checked){opacity:.6}
+.today{outline:2px solid var(--gold);border-radius:10px}
+nav{display:flex;gap:8px;margin-bottom:12px}
+nav a{flex:1;text-align:center;padding:8px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--fg);text-decoration:none;font-weight:700}
+nav a.on{background:var(--gold);color:#1d1608}
+.bk{display:flex;justify-content:space-between;gap:8px;font-size:.9rem}
+.full i{background:#3f9b6a}
+#tiles{grid-template-columns:repeat(4,1fr);gap:6px}
+#tiles .card{padding:6px 3px;font-size:.75rem;border-radius:12px;line-height:1.3}
+#tiles b{font-size:1.1rem}
+#tiles .mut{display:block;font-size:.62rem}
+#kpi{grid-template-columns:repeat(3,1fr);gap:6px}
+#kpi .card{padding:6px 3px;font-size:.75rem;border-radius:12px;line-height:1.3}
+#kpi b{font-size:1rem}
+#kpi .mut{display:block;font-size:.62rem}
+#books{display:grid;grid-template-columns:1fr 1fr;column-gap:12px}
+#books h2{grid-column:1/-1;font-size:1.05rem}
+#books .bk{display:block;font-size:.75rem;line-height:1.4}
+#books .mut{display:block;font-size:.65rem}
+#books .bar{height:4px;margin:2px 0 8px}
+#today{padding:10px 12px}
+#today h2{font-size:1rem;margin:0}
+#today>b{font-size:.75rem;color:var(--mut)}
+label.row{gap:8px;padding:5px 4px;font-size:.8rem;line-height:1.5}
+label.row input{width:19px;height:19px}
+label.row .mut{font-size:.7rem}
+#today label.row{border:0;padding:4px 0 0}
+header{padding:8px 12px 12px}
+header svg{max-width:130px}
+header h1{font-size:1.4rem}
+header blockquote{font-size:1rem;line-height:1.8;margin-top:4px}
+#ctl{display:flex;gap:6px;justify-content:flex-end}
+#ctl button{font:inherit;font-size:.75rem;padding:1px 10px;border-radius:20px;border:1px solid #f3cf7a66;background:none;color:#fbefd2}
+#liturgy{background:linear-gradient(90deg,#5a2338,#1d2142);color:#fbefd2;border-radius:12px;padding:6px 10px;margin-bottom:8px;font-size:.78rem;text-align:center}
+#liturgy span{display:inline-block;margin:3px;padding:0 8px;border:1px solid #f3cf7a88;border-radius:20px}
+#saying{padding:8px 12px;font:1rem/1.7 Amiri,serif}
+#saying cite{display:block;font:.7rem Cairo,sans-serif;color:var(--gold)}
+#gear{float:inline-start;background:none;border:0;font-size:1.2rem}
+.chips{display:flex;flex-wrap:wrap;gap:5px;margin-top:6px}
+.chip{display:flex;gap:4px;align-items:center;border:1px solid var(--line);border-radius:20px;padding:1px 9px;font-size:.75rem}
+.chip:has(:checked){background:var(--gold);color:#1d1608}
+.big{width:100%;margin-top:8px;padding:9px;border:0;border-radius:12px;background:var(--ac);color:var(--card);font:700 .95rem Cairo,sans-serif}
+.alt{background:var(--gold)}
+.cheer{text-align:center;margin-top:8px;font-weight:700;color:var(--gold)}
+textarea{width:100%;font:inherit;color:var(--fg);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:8px}
+#badges{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;font-size:1.6rem;text-align:center}
+#badges small{display:block;font-size:.65rem}
+#badges .off{filter:grayscale(1);opacity:.35}
+#party{position:fixed;inset:0;background:#000a;display:grid;place-items:center;padding:24px;z-index:20;text-align:center}
+#party[hidden]{display:none}
+.em{font-size:3rem}
+header{position:relative;display:grid;grid-template-columns:64px 1fr;column-gap:8px;align-items:center;padding:8px 12px;border-radius:16px;margin-bottom:8px}
+header #gear{position:absolute;top:4px;inset-inline-end:8px;font-size:1rem;padding:0}
+header svg{grid-column:1;grid-row:1;max-width:64px}
+header h1{grid-column:2;grid-row:1;font-size:1.25rem}
+header blockquote{grid-column:1/-1;font-size:.9rem;line-height:1.7;margin:2px 0 0}
+header cite{display:inline;margin-inline-start:6px;font-size:.65rem}
+nav{gap:5px;margin-bottom:8px}
+nav a{padding:3px 2px;font-size:.75rem;white-space:nowrap;border-radius:10px}
+#liturgy{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:6px;padding:4px 8px;font-size:.72rem}
+#liturgy span{margin:0 2px}
+.card{margin-bottom:8px;border-radius:14px}
+#today h2,#noteBox h2{font-size:.95rem;margin:0}
+.chips{margin-top:4px;gap:4px}
+.chip{font-size:.7rem;padding:0 7px}
+.chip input{width:13px;height:13px}
+#today .big{padding:5px;margin-top:6px;font-size:.8rem;border-radius:9px}
+#noteBox,#saying{padding:7px 12px}
+#note{height:34px;padding:3px 8px;font-size:.8rem;line-height:1.8;margin-top:4px;display:block}
+#sync{font-size:.62rem}
+#saying{font-size:.9rem}
+#saying cite{display:inline;margin-inline-start:6px}
+.icons{display:flex;gap:10px;justify-content:center;margin-top:4px}
+.ic{text-align:center;line-height:1.3}
+.ic small{display:block;font-size:.62rem}
+.art{position:relative;width:42px;height:42px;margin:auto;border:1px solid var(--gold);border-radius:50%}
+.art span{position:absolute;inset:0;display:grid;place-items:center;font-size:1.5rem}
+.art .g{filter:grayscale(1);opacity:.3}
+#trow{display:flex;gap:6px;align-items:stretch;margin-bottom:8px}
+#trow>.card{margin:0}
+#today{flex:1;min-width:0}
+#side{width:96px;flex:none;padding:8px 4px;display:flex;align-items:center;justify-content:center}
+#side .icons{flex-direction:column;gap:10px;margin:0}
+#side .art{width:74px;height:74px;border:0;background:conic-gradient(var(--gold) calc(var(--p)*1%),var(--line) 0)}
+#side .art span{inset:5px;border-radius:50%;background:#fff8e8;font-size:2.5rem}
+#side small{font-size:.7rem;font-weight:700}
+#fin{padding:6px;overflow-x:auto}
+#fin[hidden]{display:none}
+#fin .icons{justify-content:flex-start;width:max-content;margin:0}
+#fin .art{width:44px;height:44px;border:0;background:var(--gold)}
+#fin .art span{inset:3px;border-radius:50%;background:#fff8e8;font-size:1.4rem}
+label.row#dctop{align-items:center;padding:6px 10px;border:1px solid var(--gold);font-size:.8rem;font-weight:700;opacity:1;cursor:pointer}
+#dctop input{order:2;margin:0;margin-inline-start:auto;appearance:none;width:40px;height:22px;border-radius:20px;background:var(--line);position:relative}
+#dctop input::after{content:"";position:absolute;top:3px;inset-inline-start:3px;width:16px;height:16px;border-radius:50%;background:#fff;box-shadow:0 1px 3px #0006}
+#dctop input:checked{background:var(--gold)}
+#dctop input:checked::after{inset-inline-start:21px}
+#dctop .mut{display:block;font-weight:400}
+header{padding-top:30px}
+#ctl{position:absolute;top:5px;inset-inline-end:8px;gap:5px}
+#ctl button{width:30px;height:24px;padding:0;font-size:.7rem;font-weight:700}
+</style>
+</head>
+<body>
+<main>
+<header><div id="ctl"><button id="lang"></button><button id="theme" aria-label="dark mode"></button></div>
+<svg viewBox="0 0 300 130" aria-hidden="true">
+<g stroke="#f3cf7a" stroke-width="2" opacity=".5"><path d="M150 70V5M150 70L95 18M150 70L205 18M150 70L60 50M150 70L240 50"/></g>
+<path d="M143 8h14v16h16v13h-16v35h-14V37h-16V24h16z" fill="#f3cf7a"/>
+<path d="M150 82C118 62 75 62 40 75v42c35-13 78-13 110 5 32-18 75-18 110-5V75c-35-13-78-13-110 7z" fill="#fbf3df" stroke="#b88a2e" stroke-width="3"/>
+<path d="M150 82v40M58 84c25-7 50-5 74 5M58 97c25-7 50-5 74 5M242 84c-25-7-50-5-74 5M242 97c-25-7-50-5-74 5" stroke="#b88a2e" stroke-width="2" fill="none"/>
+</svg>
+<h1>الكتاب المقدس في سنة</h1>
+<blockquote id="verse"></blockquote>
+</header>
+<nav><a href="#home">📖 القراءة</a><a href="#dash">📊 لوحة المتابعة</a><a href="#notes">📝 تأملاتي</a></nav>
+
+<section id="home">
+<div id="liturgy"></div>
+<div class="card" id="noteBox"><h2>📝 تأملي</h2><textarea id="note" rows="2"></textarea><div class="mut" id="sync"></div></div>
+<div class="card" id="saying"></div>
+<div class="card top"><div class="ring" id="ring"><b id="pct"></b></div><div class="grow">
+<div class="mut" id="ot"></div><div class="bar"><i id="otb"></i></div>
+<div class="mut" id="nt"></div><div class="bar"><i id="ntb"></i></div><div id="dcbox" hidden><div class="mut" id="dcp"></div><div class="bar"><i id="dcpb"></i></div></div></div></div>
+<div class="card" id="today"></div>
+<div class="tiles" id="tiles"></div>
+<div class="card"><h2>إنجازك كل شهر</h2><div class="cols" id="cols"></div><div class="mut" id="info" style="margin-top:8px;text-align:center"></div></div>
+<div class="card"><h2>الخطة</h2><select id="month" aria-label="الفترة"></select><div id="list"></div></div>
+<div class="card"><div>تاريخ البداية: <input type="date" id="start"></div>
+<label class="row" style="border:0"><input type="checkbox" id="dc"><span>أضف الأسفار القانونية الثانية <span class="mut">(طوبيا، يهوديت، المكابيين…)</span></span></label>
+<div class="mut">تقدمك بيتحفظ على الجهاز ده بس.</div></div>
+</section>
+<section id="notes" hidden><div id="nlist"></div></section>
+<section id="dash" hidden><div class="card"><h2>الأوسمة</h2><div id="badges"></div></div><div class="tiles" id="kpi"></div><div class="card"><h2>تقدم الأسفار</h2><div id="books"></div></div></section>
+</main>
+<div id="party" hidden><div class="card"><div id="pbody"></div><button class="big" id="pclose">تمام</button></div></div>
+<script>
+const P=s=>s.split(',').map(x=>{const[n,c]=x.split(':');return[n,+c]});
+function books(dc){
+const ot=P('التكوين:50,الخروج:40,اللاويين:27,العدد:36,التثنية:34,يشوع:24,القضاة:21,راعوث:4,صموئيل الأول:31,صموئيل الثاني:24,الملوك الأول:22,الملوك الثاني:25,أخبار الأيام الأول:29,أخبار الأيام الثاني:36,عزرا:10,نحميا:13'+(dc?',طوبيا:14,يهوديت:16,أستير:16':',أستير:10')+',أيوب:42,المزامير:'+(dc?151:150)+',الأمثال:31,الجامعة:12,نشيد الأنشاد:8'+(dc?',حكمة سليمان:19,يشوع بن سيراخ:51':'')+',إشعياء:66,إرميا:52,مراثي إرميا:5'+(dc?',باروخ:6':'')+',حزقيال:48,دانيال:'+(dc?14:12)+',هوشع:14,يوئيل:3,عاموس:9,عوبديا:1,يونان:4,ميخا:7,ناحوم:3,حبقوق:3,صفنيا:3,حجي:2,زكريا:14,ملاخي:4'+(dc?',المكابيين الأول:16,المكابيين الثاني:15':''));
+const nt=P('متى:28,مرقس:16,لوقا:24,يوحنا:21,أعمال الرسل:28,رومية:16,كورنثوس الأولى:16,كورنثوس الثانية:13,غلاطية:6,أفسس:6,فيلبي:4,كولوسي:4,تسالونيكي الأولى:5,تسالونيكي الثانية:3,تيموثاوس الأولى:6,تيموثاوس الثانية:4,تيطس:3,فليمون:1,العبرانيين:13,يعقوب:5,بطرس الأولى:5,بطرس الثانية:3,يوحنا الأولى:5,يوحنا الثانية:1,يوحنا الثالثة:1,يهوذا:1,الرؤيا:22');
+return[ot.concat(nt)];
+}
+const flat=b=>b.flatMap(([n,c])=>Array.from({length:c},(_,i)=>[n,i+1]));
+function text(ch){const g=[];for(const[n,c]of ch){const l=g[g.length-1];if(l&&l[0]===n)l[2]=c;else g.push([n,c,c])}return g.map(([n,a,b])=>n+' '+(a===b?a:a+'–'+b)).join('، ')}
+const SM={
+'التكوين':'1|خلق العالم وسقوط آدم وقايين وهابيل;6|نوح والطوفان;10|نسل نوح وبرج بابل;12|دعوة إبراهيم ووعد الله له;18|سدوم وولادة إسحق وتقديمه;24|زواج إسحق ويعقوب وعيسو;28|يعقوب في بيت لابان;32|رجوع يعقوب ومصالحة عيسو;37|يوسف من البئر لحكم مصر;42|يوسف وإخوته ونزول يعقوب مصر',
+'الخروج':'1|العبودية ودعوة موسى;5|الضربات العشر;12|الفصح وعبور البحر;16|المن والوصايا العشر;21|شرائع العهد;25|تعليمات خيمة الاجتماع;32|العجل الذهبي وتجديد العهد;35|بناء الخيمة وحلول مجد الرب',
+'اللاويين':'1|الذبائح والتقدمات;8|تكريس الكهنة;11|شرائع الطهارة ويوم الكفارة;17|شرائع القداسة;23|الأعياد والبركات والنذور',
+'العدد':'1|إحصاء الشعب وترتيب المحلة;11|التذمر والجواسيس والتيه;20|الرحلة لموآب وقصة بلعام;26|إحصاء جديد وتقسيم الأرض',
+'التثنية':'1|موسى يراجع رحلة البرية;5|الوصايا ومحبة الرب;12|شرائع الحياة في الأرض;27|البركة واللعنة وتجديد العهد;31|وداع موسى وموته',
+'يشوع':'1|عبور الأردن وسقوط أريحا;7|فتح الأرض;13|تقسيم الأرض بين الأسباط;22|وصايا يشوع الأخيرة',
+'القضاة':'1|الارتداد وأول القضاة;6|جدعون;9|أبيمالك ويفتاح;13|شمشون;17|فوضى في إسرائيل',
+'راعوث':'1|وفاء راعوث وزواجها من بوعز',
+'صموئيل الأول':'1|صموئيل وتابوت العهد;8|شاول أول ملك;16|داود وجليات;19|داود الهارب من شاول;28|نهاية شاول',
+'صموئيل الثاني':'1|داود ملكًا وعهد الله معه;11|خطية داود وتوبته;13|تمرد أبشالوم;20|أواخر حكم داود',
+'الملوك الأول':'1|سليمان وحكمته;5|بناء الهيكل;9|مجد سليمان وسقوطه;12|انقسام المملكة;17|إيليا النبي وأخآب',
+'الملوك الثاني':'1|صعود إيليا ومعجزات أليشع;9|ملوك إسرائيل ويهوذا;17|سقوط السامرة وحزقيا;21|يوشيا وسبي بابل',
+'أخبار الأيام الأول':'1|سلاسل الأنساب;10|حكم داود;22|تجهيز داود للهيكل',
+'أخبار الأيام الثاني':'1|سليمان والهيكل;10|ملوك يهوذا;29|إصلاحات حزقيا ويوشيا والسبي',
+'عزرا':'1|الرجوع من السبي وبناء الهيكل;7|إصلاحات عزرا',
+'نحميا':'1|بناء سور أورشليم;8|قراءة الشريعة وتجديد العهد',
+'طوبيا':'1|رحلة طوبيا مع الملاك رافائيل',
+'يهوديت':'1|تهديد أليفانا;8|شجاعة يهوديت وخلاص الشعب',
+'أستير':'1|أستير تنقذ شعبها;11|تتمة أستير وصلواتها',
+'أيوب':'1|تجربة أيوب;3|حوار أيوب وأصحابه عن الألم;32|كلام أليهو;38|الله يرد على أيوب ويعوضه',
+'المزامير':'1|صلوات استغاثة وثقة بالله;21|الرب الراعي والغفران;42|عطش النفس لله وصلاة التوبة;73|عدل الله وتاريخ شعبه;90|الرب ملك وتسبيح لرحمته;107|الشكر ومزامير الهلليل;119|مدح كلمة الله;120|ترانيم المصاعد;135|تسبيح وحمد ختامي',
+'الأمثال':'1|دعوة لطلب الحكمة;10|أمثال للحياة اليومية;25|أمثال سليمان وأجور;31|المرأة الفاضلة',
+'الجامعة':'1|البحث عن معنى الحياة',
+'نشيد الأنشاد':'1|أنشودة الحب بين العريس والعروس',
+'حكمة سليمان':'1|البر والخلود;6|طلب الحكمة;10|عمل الحكمة في التاريخ',
+'يشوع بن سيراخ':'1|مخافة الرب والحكمة;24|نصائح للحياة;44|مدح الآباء',
+'إشعياء':'1|إنذار يهوذا ورؤية إشعياء;7|عمانوئيل وملك السلام;13|نبوات على الأمم;28|تحذير ورجاء وقصة حزقيا;40|تعزية وعبد الرب المتألم;56|مجد أورشليم والخليقة الجديدة',
+'إرميا':'1|دعوة إرميا وإنذار يهوذا;21|مواجهة الملوك والأنبياء الكذبة;30|وعد العهد الجديد;34|سقوط أورشليم;46|نبوات على الأمم',
+'مراثي إرميا':'1|رثاء أورشليم ورجاء في مراحم الله',
+'باروخ':'1|توبة المسبيين ورجاؤهم',
+'حزقيال':'1|رؤيا مجد الرب;4|دينونة أورشليم;25|نبوات على الأمم;33|الراعي الصالح والعظام اليابسة;40|رؤيا الهيكل الجديد',
+'دانيال':'1|أمانة دانيال والفتية في بابل;7|رؤى الممالك وآخر الأيام;13|سوسنة والتنين',
+'هوشع':'1|محبة الله لشعب خائن','يوئيل':'1|يوم الرب وانسكاب الروح','عاموس':'1|صرخة من أجل العدل','عوبديا':'1|دينونة أدوم','يونان':'1|يونان والحوت وتوبة نينوى','ميخا':'1|العدل والرحمة ونبوة بيت لحم','ناحوم':'1|سقوط نينوى','حبقوق':'1|البار بإيمانه يحيا','صفنيا':'1|يوم الرب والرجاء','حجي':'1|دعوة لإكمال الهيكل','زكريا':'1|رؤى الرجوع;9|الملك الآتي','ملاخي':'1|عتاب الرب ووعد بإيليا',
+'المكابيين الأول':'1|ثورة المكابيين;9|يوناثان وسمعان',
+'المكابيين الثاني':'1|اضطهاد وشهداء وانتصار يهوذا',
+'متى':'1|ميلاد المسيح والمعمودية;5|الموعظة على الجبل;8|المعجزات وإرسال التلاميذ;11|أمثال الملكوت;14|إشباع الجموع والتجلي;19|الطريق لأورشليم;24|علامات النهاية;26|الصلب والقيامة',
+'مرقس':'1|خدمة المسيح ومعجزاته;8|الطريق للصليب;14|الآلام والقيامة',
+'لوقا':'1|ميلاد يوحنا والمسيح;4|الخدمة في الجليل;10|السامري الصالح والابن الضال;19|دخول أورشليم;22|الصلب والقيامة',
+'يوحنا':'1|الكلمة صار جسدًا;5|المسيح خبز الحياة ونور العالم;11|إقامة لعازر;13|خطاب الوداع;18|الصلب والقيامة',
+'أعمال الرسل':'1|الصعود وحلول الروح;6|استفانوس وتحول شاول;10|دخول الأمم ورحلة بولس الأولى;15|رحلات بولس;21|القبض على بولس ورحلته لروما',
+'رومية':'1|الخطية والتبرير بالإيمان;6|الحياة بالروح;9|إسرائيل والأمم;12|السلوك المسيحي',
+'كورنثوس الأولى':'1|علاج مشاكل الكنيسة;12|المواهب والمحبة والقيامة',
+'كورنثوس الثانية':'1|التعزية والخدمة والعطاء','غلاطية':'1|الحرية في المسيح','أفسس':'1|الكنيسة جسد المسيح','فيلبي':'1|الفرح في الرب','كولوسي':'1|سمو المسيح','تسالونيكي الأولى':'1|الثبات وانتظار مجيء الرب','تسالونيكي الثانية':'1|الصبر قبل مجيء الرب','تيموثاوس الأولى':'1|وصايا للخادم','تيموثاوس الثانية':'1|وصية بولس الأخيرة','تيطس':'1|ترتيب الكنيسة','فليمون':'1|المسامحة وقبول أنسيمس','العبرانيين':'1|المسيح رئيس الكهنة الأعظم;11|أبطال الإيمان','يعقوب':'1|الإيمان العامل','بطرس الأولى':'1|الرجاء وسط الألم','بطرس الثانية':'1|التحذير من المعلمين الكذبة','يوحنا الأولى':'1|الله محبة ونور','يوحنا الثانية':'1|الثبات في الحق','يوحنا الثالثة':'1|إكرام خدام الحق','يهوذا':'1|الجهاد من أجل الإيمان','الرؤيا':'1|رسائل للكنائس السبع;4|العرش والختوم والأبواق;12|الصراع وسقوط بابل;19|انتصار المسيح والسماء الجديدة'};
+function sum(ch){const o=new Set();for(const[n,c]of ch){let x;for(const p of(SM[n]||'').split(';')){const[s,t]=p.split('|');if(+s<=c)x=t}if(x)o.add(x)}return[...o].join('، ثم ')}
+let S={start:'2027-01-01',dc:false,done:{a:[],b:[]}};
+try{Object.assign(S,JSON.parse(localStorage.getItem('bible365'))||{})}catch(e){}
+const $=id=>document.getElementById(id);
+const save=()=>{S.ts=Date.now();try{localStorage.setItem('bible365',JSON.stringify(S))}catch(e){}push()};
+const date=i=>{const d=new Date(S.start+'T12:00');d.setDate(d.getDate()+i);return d};
+const fmt=d=>d.toLocaleDateString(loc(),{weekday:'short',day:'numeric',month:'long'});
+const ENN="Genesis,Exodus,Leviticus,Numbers,Deuteronomy,Joshua,Judges,Ruth,1 Samuel,2 Samuel,1 Kings,2 Kings,1 Chronicles,2 Chronicles,Ezra,Nehemiah,Tobit,Judith,Esther,Job,Psalms,Proverbs,Ecclesiastes,Song of Songs,Wisdom,Sirach,Isaiah,Jeremiah,Lamentations,Baruch,Ezekiel,Daniel,Hosea,Joel,Amos,Obadiah,Jonah,Micah,Nahum,Habakkuk,Zephaniah,Haggai,Zechariah,Malachi,1 Maccabees,2 Maccabees,Matthew,Mark,Luke,John,Acts,Romans,1 Corinthians,2 Corinthians,Galatians,Ephesians,Philippians,Colossians,1 Thessalonians,2 Thessalonians,1 Timothy,2 Timothy,Titus,Philemon,Hebrews,James,1 Peter,2 Peter,1 John,2 John,3 John,Jude,Revelation".split(','),ENS="Creation, the fall, Cain and Abel~Noah and the flood~Noah’s line and Babel~God calls Abraham~Sodom and Isaac~Isaac, Jacob and Esau~Jacob with Laban~Jacob returns to Esau~Joseph rises in Egypt~Jacob’s family moves to Egypt/Slavery and Moses’ call~The ten plagues~Passover and the sea~Manna and the Ten Commandments~Covenant laws~Tabernacle instructions~The golden calf and renewal~The tabernacle is built/Sacrifices and offerings~Priests are consecrated~Purity and Atonement Day~Holiness laws~Feasts, blessings and vows/Census and camp order~Complaints, spies and wandering~Toward Moab; Balaam~New census and land shares/Moses recalls the journey~Commandments and love of God~Laws for life in the land~Blessing, curse and covenant~Moses’ farewell and death/Crossing the Jordan; Jericho~Taking the land~Dividing the land~Joshua’s last words/Falling away; first judges~Gideon~Abimelech and Jephthah~Samson~Chaos in Israel/Ruth’s loyalty and marriage to Boaz/Samuel and the ark~Saul, the first king~David and Goliath~David flees Saul~Saul’s end/King David and God’s covenant~David’s sin and repentance~Absalom’s revolt~David’s later reign/Solomon’s wisdom~Building the temple~Solomon’s glory and fall~The kingdom splits~Elijah and Ahab/Elijah taken up; Elisha’s miracles~Kings of Israel and Judah~Samaria falls; Hezekiah~Josiah and the exile/Genealogies~David’s reign~David prepares the temple/Solomon and the temple~Kings of Judah~Reforms and exile/Return and rebuilding~Ezra’s reforms/Rebuilding Jerusalem’s wall~Reading the Law; covenant renewed/Tobias and the angel Raphael/Holofernes’ threat~Judith saves her people/Esther saves her people~Additions to Esther/Job is tested~Debate on suffering~Elihu speaks~God answers and restores Job/Cries for help and trust~The Shepherd and forgiveness~Thirst for God; repentance~God’s justice and history~The Lord reigns~Thanksgiving and Hallel~Praise of God’s word~Songs of ascents~Closing praise/A call to wisdom~Proverbs for daily life~More of Solomon and Agur~The excellent wife/Searching for life’s meaning/A song of love/Righteousness and immortality~Seeking wisdom~Wisdom in history/Fear of the Lord and wisdom~Advice for living~Praise of the fathers/Judah warned; Isaiah’s vision~Immanuel, Prince of Peace~Oracles on nations~Warning, hope, Hezekiah~Comfort and the Suffering Servant~New Jerusalem and creation/Jeremiah’s call and warnings~Kings and false prophets~The new covenant~Jerusalem falls~Oracles on nations/Mourning Jerusalem, hoping in mercy/Repentance of the exiles/The vision of God’s glory~Judgment on Jerusalem~Oracles on nations~The Shepherd and dry bones~The new temple/Faithfulness in Babylon~Visions of kingdoms~Susanna and the dragon/God’s love for an unfaithful people/The day of the Lord; the Spirit/A cry for justice/Judgment on Edom/Jonah, the fish and Nineveh/Justice, mercy and Bethlehem/The fall of Nineveh/The righteous live by faith/The day of the Lord and hope/Finish the temple/Visions of return~The coming King/God’s plea; Elijah promised/The Maccabean revolt~Jonathan and Simon/Persecution, martyrs, Judas’ victory/Birth and baptism of Jesus~Sermon on the Mount~Miracles; disciples sent~Kingdom parables~Feeding crowds; Transfiguration~The road to Jerusalem~Signs of the end~Cross and resurrection/Jesus’ ministry and miracles~The way to the cross~Passion and resurrection/Births of John and Jesus~Ministry in Galilee~Good Samaritan, prodigal son~Entering Jerusalem~Cross and resurrection/The Word became flesh~Bread of life, light of the world~Raising Lazarus~Farewell discourse~Cross and resurrection/Ascension and Pentecost~Stephen; Saul converted~Gentiles; first journey~Paul’s journeys~Paul’s arrest and voyage to Rome/Sin and justification by faith~Life in the Spirit~Israel and the nations~Christian living/Fixing church problems~Gifts, love, resurrection/Comfort, ministry and giving/Freedom in Christ/The church, Christ’s body/Joy in the Lord/The supremacy of Christ/Standing firm, awaiting the Lord/Patience before His coming/Charge to a minister/Paul’s last charge/Ordering the church/Forgiving Onesimus/Christ our great High Priest~Heroes of faith/Faith that works/Hope in suffering/Beware false teachers/God is love and light/Abide in truth/Welcome God’s workers/Contend for the faith/Letters to seven churches~Throne, seals and trumpets~Conflict and Babylon’s fall~Christ wins; new heaven".split('/');
+const MAP=new Map(Object.entries({"📖 القراءة": "📖 Reading", "📊 لوحة المتابعة": "📊 Dashboard", "الكتاب المقدس في سنة": "Bible in a Year", "إنجازك كل": "Every", "تقدم الأسفار": "Book progress", "الخطة": "Plan", "تاريخ البداية:": "Start date:", "أضف الأسفار القانونية الثانية": "Add deuterocanonical books", "(ليها تقدم محفوظ لوحدها)": "(progress saved separately)", "تقدمك بيتحفظ على الجهاز ده بس.": "Progress is saved on this device only.", "📖 قراءة النهارده": "📖 Today’s reading", "فترة الخطة خلصت": "The plan period is over", "الأسفار القانونية الثانية": "Deuterocanon", "العهد القديم": "Old Testament", "العهد الجديد": "New Testament", "أيام ورا بعض": "day streak", "يوم من 365": "of 365 days", "أصحاح من": "chapters of", "أيام متأخرة": "days behind", "أسفار خلصت": "books done", "أسفار شغال فيها": "in progress", "أصحاح فاضل": "chapters left", "الالتزام بالخطة": "on plan", "أصحاح في اليوم عشان تخلص في ميعادك": "chapters/day to finish", "ميعاد الختام المتوقع": "expected finish", "هتبدأ بعد": "Starts in", "الأيام": "Days", "الفترة": "Period", "أصحاح": "chapters", "من": "of", "إلى": "to", "، ثم": ", then"}));
+Object.keys(SM).forEach((k,i)=>{MAP.set(k,ENN[i]);const e=ENS[i].split('~');SM[k].split(';').forEach((p,j)=>MAP.set(p.split('|')[1],e[j]))});
+const makeRX=()=>new RegExp('(?<![\\u0621-\\u0652])('+[...MAP.keys()].sort((a,b)=>b.length-a.length).map(k=>k.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).join('|')+')(?![\\u0621-\\u0652])','g');
+let RX=makeRX();
+const loc=()=>S.lang==='en'?'en-GB':'ar-EG';
+function paint(){
+const en=S.lang==='en',h=document.documentElement;h.lang=en?'en':'ar';h.dir=en?'ltr':'rtl';
+if(S.theme)h.dataset.theme=S.theme;
+const w=document.createTreeWalker(document.body,4);let n;
+while(n=w.nextNode()){if(n.parentElement.closest('blockquote,#ctl,#liturgy,#saying,#nlist,textarea,script'))continue;
+if(n._out!==n.nodeValue)n._ar=n.nodeValue;
+n.nodeValue=en?n._ar.replace(/^\s*من (?=\D)/,'From ').replace(/يوم (?=\d)/g,'Day ').replace(/(\d) يوم/g,'$1 days').replace(/، ثم /g,', then ').replace(RX,m=>MAP.get(m)):n._ar;n._out=n.nodeValue}
+$('lang').textContent=en?'ع':'EN';$('theme').textContent=dark()?'☀️':'🌙'}
+const dark=()=>S.theme?S.theme==='dark':matchMedia('(prefers-color-scheme:dark)').matches;
+const Q=[
+['الجهل بالكتب المقدسة هو جهل بالمسيح.','القديس جيروم','Ignorance of Scripture is ignorance of Christ.','St Jerome'],
+['خلقتنا لك، وقلوبنا لن تستريح حتى تستريح فيك.','القديس أغسطينوس','You made us for yourself, and our hearts are restless until they rest in you.','St Augustine'],
+['ابدأ يومك بآية واحدة، واحملها معك حتى المساء.','تأمل','Start with one verse and carry it until evening.','Reflection'],
+['مجد الله هو الإنسان الحي.','القديس إيرينيئوس','The glory of God is a human being fully alive.','St Irenaeus'],
+['لا تقرأ لتُنهي الأصحاح، اقرأ لتلتقي بصاحب الكلمة.','تأمل','Don’t read to finish the chapter; read to meet its Author.','Reflection'],
+['ينبغي أن نذكر الله أكثر مما نتنفس.','القديس غريغوريوس النزينزي','We ought to remember God more often than we breathe.','St Gregory of Nazianzus'],
+['لو فاتك يوم، لا تيأس. ارجع وابدأ من حيث توقفت.','تأمل','Missed a day? Don’t lose heart; pick up where you stopped.','Reflection'],
+['أحبب، وافعل ما تشاء.','القديس أغسطينوس','Love, and do what you will.','St Augustine'],
+['اسأل نفسك بعد القراءة: ماذا يريد الله مني اليوم؟','تأمل','After reading, ask: what is God asking of me today?','Reflection'],
+['صار كلمة الله إنسانًا لكي يؤلِّهنا نحن.','القديس أثناسيوس','The Word of God became man that we might be made divine.','St Athanasius'],
+['دقائق هادئة بلا موبايل تجعل الكلمة أعمق في القلب.','تأمل','A few quiet minutes without your phone let the Word sink in.','Reflection']];
+const CM=[['توت','Thout'],['بابه','Paopi'],['هاتور','Hathor'],['كيهك','Koiak'],['طوبة','Tobi'],['أمشير','Meshir'],['برمهات','Paremhat'],['برمودة','Paremoude'],['بشنس','Pashons'],['بؤونة','Paoni'],['أبيب','Epip'],['مسرى','Mesori'],['النسيء','Nasie']];
+function church(d){
+const y=d.getFullYear(),jd=Math.round(Date.UTC(y,d.getMonth(),d.getDate())/864e5)+2440588;
+const cy=Math.floor((4*(jd-1825030)+1463)/1461),doy=jd-(1825030+365*(cy-1)+Math.floor(cy/4)),m=Math.floor(doy/30)+1,day=doy%30+1,md=m*100+day;
+const a=y%4,b=y%7,c=y%19,h=(19*c+15)%30,e=(2*a+4*b-h+34)%7,E=Date.UTC(y,Math.floor((h+e+114)/31)-1,(h+e+114)%31+1+13);
+const x=Math.round((Date.UTC(y,d.getMonth(),d.getDate())-E)/864e5);
+const out=[],add=(ar,en)=>out.push([ar,en]);
+const F={101:['عيد النيروز','Nayrouz (New Year)'],117:['عيد الصليب','Feast of the Cross'],118:['عيد الصليب','Feast of the Cross'],119:['عيد الصليب','Feast of the Cross'],428:['برامون الميلاد','Nativity Paramoun'],429:['عيد الميلاد المجيد','Nativity'],506:['عيد الختان','Circumcision'],510:['برامون الغطاس','Theophany Paramoun'],511:['عيد الغطاس','Theophany'],513:['عرس قانا الجليل','Wedding at Cana'],608:['دخول المسيح الهيكل','Presentation in the Temple'],710:['عيد الصليب','Feast of the Cross'],729:['عيد البشارة','Annunciation'],924:['دخول المسيح أرض مصر','Entry into Egypt'],1105:['عيد الرسل','Feast of the Apostles'],1213:['عيد التجلي','Transfiguration'],1216:['عيد صعود جسد العذراء','Assumption of St Mary']};
+if(F[md]&&!(md===729&&x>=-7&&x<=0))add(...F[md]);
+const M={'-66':['فصح يونان','Jonah’s Passover'],'-8':['سبت لعازر','Lazarus Saturday'],'-7':['أحد الشعانين','Palm Sunday'],'-3':['خميس العهد','Covenant Thursday'],'-2':['الجمعة العظيمة','Good Friday'],'-1':['سبت النور','Bright Saturday'],0:['عيد القيامة المجيد','Easter'],7:['أحد توما','Thomas Sunday'],39:['عيد الصعود','Ascension'],49:['عيد العنصرة','Pentecost']};
+if(M[x])add(...M[x]);
+if(x>=-69&&x<=-67)add('صوم يونان','Jonah’s Fast');
+if(x>=-55&&x<=-9)add('الصوم الكبير','Great Lent');
+if(x>=-6&&x<=-1)add('أسبوع الآلام','Holy Week');
+if(x>0&&x<50)add('الخمسين المقدسة','Holy Fifty Days');
+if(x>=50&&md<1105&&m>=9)add('صوم الرسل','Apostles’ Fast');
+if((m===3&&day>=16)||(m===4&&day<=28))add('صوم الميلاد','Nativity Fast');
+if(m===12&&day<=15)add('صوم العذراء','St Mary’s Fast');
+if(!out.length&&[3,5].includes(d.getDay()))add('صوم الأربعاء والجمعة','Wednesday/Friday fast');
+let tune=['الطقس السنوي','Annual tune'];
+if(m===4&&day<29)tune=['طقس كيهك','Kiahk tune'];
+if((x>=-55&&x<=-8)||(x>=-69&&x<=-67))tune=['الطقس الصيامي','Lenten tune'];
+if(x>=-6&&x<0)tune=['طقس البصخة','Pascha tune'];
+if((x>=0&&x<50)||x===-7||[429,511].includes(md)||(m===1&&day<=19))tune=['الطقس الفرايحي','Festal tune'];
+return{m,day,cy,out,tune};
+}
+function extra(){
+const now=new Date(),i=S.lang==='en'?1:0,c=church(now);
+$('liturgy').innerHTML=`<b>⛪ ${c.day} ${CM[c.m-1][i]} ${c.cy} · ${c.tune[i]}</b>`+(c.out.length?`<div>${c.out.map(o=>`<span>${o[i]}</span>`).join('')}</div>`:'');
+const q=Q[Math.floor(Date.UTC(now.getFullYear(),now.getMonth(),now.getDate())/864e5)%Q.length];
+$('saying').innerHTML=`🕊️ «${q[i*2]}»<cite>${q[i*2+1]}</cite>`;
+}
+let ref=null,chain=Promise.resolve();
+function push(){if(ref){const c=JSON.parse(JSON.stringify(S));chain=chain.then(()=>ref.set(c)).then(()=>sync('☁️ تقدمك متزامن'),()=>sync('⚠️ المزامنة فشلت، محفوظ على الجهاز'))}}
+function sync(m){$('sync').textContent=m;paint()}
+async function cloud(){try{const db=await window.claude?.use('db'),u=await window.claude?.use('user');if(!db||!u)return;const r=db.doc('data/users/'+await u.id());
+r.onSnapshot(n=>{if(n.metadata?.fromCache)return;const first=!ref;ref=r;const d=n.exists?n.data():null;
+if(d&&(d.ts||0)>(S.ts||0)){Object.assign(S,JSON.parse(JSON.stringify(d)));try{localStorage.setItem('bible365',JSON.stringify(S))}catch(e){}render()}else if(first&&S.ts&&(!d||S.ts>d.ts))push();if(first)sync('☁️ تقدمك متزامن')},()=>sync('⚠️ المزامنة مش متاحة'))}catch(e){}}
+const key=()=>{const n=new Date();return n.getFullYear()+'-'+String(n.getMonth()+1).padStart(2,'0')+'-'+String(n.getDate()).padStart(2,'0')};
+let DAYS,CUR=0;
+const K=()=>S.dc?'b':'a';
+const chs=()=>{S.ch??={a:{},b:{}};return S.ch[K()]};
+const isRead=(i,j)=>S.done[K()].includes(i)||(chs()[i]||[]).includes(j);
+function mark(i,j,on){const all=DAYS[i][0].map((_,x)=>x);let h=all.filter(x=>isRead(i,x)&&x!==j);if(on)h.push(j);const d=new Set(S.done[K()]);if(h.length===all.length){d.add(i);delete chs()[i]}else{d.delete(i);chs()[i]=h}S.done[K()]=[...d]}
+const chip=(i,j)=>{const[n,c]=DAYS[i][0][j];return`<label class="chip"><input type="checkbox" data-c="${i}:${j}" ${isRead(i,j)?'checked':''}><span>${n} ${c}</span></label>`};
+const IC="🌍 🌊 🔥 🔢 📜 🎺 ⚖️ 🌾 👂 👑 🏛️ 🐎 🧬 🏰 ✒️ 🧱 🐟 🗡️ 💍 🌪️ 🎵 💡 ⏳ 🌹 🦉 📚 🕯️ 🏺 😢 ✉️ 🦴 🦁 💔 🦗 🧺 ⛰️ 🐋 🏘️ 🌋 🗼 📯 🔨 🐴 ☀️ 🛡️ 🕎 👼 🐾 🐂 🦅 🕊️ 🛣️ 🤝 🎁 🔓 ⛪ 😊 🌟 ⏰ 🕰️ 🧑‍🏫 🏁 🗂️ 🔗 ⚓ 🛠️ 🗝️ ⚠️ ❤️ 🧭 🏠 🥊 🌅".split(' ');
+function icons(names){const keys=Object.keys(SM);return `<div class="icons">${names.map(n=>{let r=0,q=0;DAYS.forEach((d,x)=>d[0].forEach((c,j)=>{if(c[0]===n){q++;if(isRead(x,j))r++}}));const p=Math.round(r/q*100),e=IC[keys.indexOf(n)];return`<div class="ic"><div class="art" style="--p:${p}"><span>${e}</span></div><small>${n}</small><small>${p}%</small></div>`}).join('')}</div>`}
+function more(days,done,t){
+DAYS=days;CUR=Math.max(0,Math.min(364,t));const i=CUR,box=$('today');
+const st=new Map();days.forEach((d,x)=>d[0].forEach((c,j)=>{const v=st.get(c[0])||[0,0];v[0]+=isRead(x,j);v[1]++;v[2]=x;st.set(c[0],v)}));
+let u=0;while(u<364&&done.has(u))u++;const now=Math.max(ym(date(i)),ym(date(u)));
+const td=new Set(days[i][0].map(c=>c[0])),show=[],fin=[];
+for(const[n,[r,q,last]]of st){if(r===q&&ym(date(last))<now)continue;if(td.has(n)||(r&&r<q))show.push(n);else if(r===q)fin.push(n)}
+$('side').innerHTML=icons(show);$('fin').innerHTML=fin.length?icons(fin):'';$('fin').hidden=!fin.length;
+let h=`<div class="chips">${days[i][0].map((_,j)=>chip(i,j)).join('')}</div>`;
+h+=done.has(i)?'<div class="cheer">🎉 برافو! خلصت قراءة اليوم</div>':'<button class="big" id="finish">✅ خلصت قراءة النهارده</button>';
+let late=[];for(let d=0;d<Math.max(0,Math.min(365,t));d++)if(!done.has(d))days[d][0].forEach((_,j)=>{if(!isRead(d,j))late.push(d+':'+j)});
+const c=S.cu&&S.cu.date===key()&&S.cu.k===K()?S.cu.ids:null;
+if(c)h+=`<div class="mut">تعويض النهارده</div><div class="chips">${c.map(x=>chip(...x.split(':').map(Number))).join('')}</div>`;
+else if(late.length)h+=`<button class="big alt" id="catch">🆘 الحقني (متأخر ${late.length} أصحاح)</button>`;
+box.insertAdjacentHTML('beforeend',h);
+const f=$('finish');if(f)f.onclick=()=>{const d=new Set(S.done[K()]);d.add(i);S.done[K()]=[...d];delete chs()[i];save();render()};
+const g=$('catch');if(g)g.onclick=()=>{S.cu={date:key(),k:K(),ids:late.slice(0,Math.ceil(late.length/Math.max(1,Math.min(30,365-t))))};save();render()};
+const note=$('note');S.notes??={};if(document.activeElement!==note)note.value=S.notes[key()]||'';note.placeholder=S.lang==='en'?'A verse that touched you today…':'آية لمستك النهارده…';
+const L=$('nlist');L.textContent='';const ks=Object.keys(S.notes).sort().reverse();
+for(const k of ks){const d=document.createElement('div');d.className='card';const b=document.createElement('b');b.textContent=k;const p=document.createElement('div');p.textContent=S.notes[k];p.style.whiteSpace='pre-wrap';d.append(b,p);L.append(d)}
+if(!ks.length)L.textContent=S.lang==='en'?'No reflections yet.':'لسه ماكتبتش تأملات.';
+const all=days.flatMap((d,x)=>d[0].map((c,j)=>[c[0],isRead(x,j)]));
+const has=names=>{const p=all.filter(c=>names.includes(c[0]));return p.length&&p.every(c=>c[1])};
+const nti=all.findIndex(c=>c[0]==='متى');
+const B=[['🌱','أول يوم',done.size>0],['📜','التوراة',has(['التكوين','الخروج','اللاويين','العدد','التثنية'])],['🎵','المزامير',has(['المزامير'])],['✝️','الأناجيل',has(['متى','مرقس','لوقا','يوحنا'])],['🏛️','ختام القديم',all.slice(0,nti).every(c=>c[1])],['🕊️','ختام الجديد',all.slice(nti).every(c=>c[1])],['👑','الكتاب كله',all.every(c=>c[1])]];
+let best=0,run=0;for(let x=0;x<365;x++){run=done.has(x)?run+1:0;best=Math.max(best,run)}
+const rd=all.filter(c=>c[1]).length,pc=rd/all.length;
+const full=[...new Set(all.map(c=>c[0]))].filter(n=>has([n])).length;
+const mf=months().some(g=>g.ids.every(x=>done.has(x))),nn=Object.keys(S.notes).length;
+B.push(['🔥','أسبوع متواصل',best>=7],['⚡','مثابرة شهر',best>=30],['💎','مثابرة 100',best>=100],['📅','شهر كامل',mf],['🥉','ربع الطريق',pc>=.25],['🥈','نص الطريق',pc>=.5],['🥇','تلات ترباع الطريق',pc>=.75],['📗','أول سفر',full>=1],['📚','10 أسفار',full>=10],['🏆','40 سفر',full>=40],['💡','الأمثال',has(['الأمثال'])],['🕯️','إشعياء',has(['إشعياء'])],['⛪','أعمال الرسل',has(['أعمال الرسل'])],['🌅','الرؤيا',has(['الرؤيا'])],['📝','أول تأمل',nn>=1],['✍️','30 تأمل',nn>=30]);
+$('badges').innerHTML=B.map(([e,n,ok])=>`<span class="${ok?'':'off'}">${e}<small>${n}</small></span>`).join('');
+S.seen??=[];const nw=B.find(([,n,ok])=>ok&&!S.seen.includes(n));
+if(nw){S.seen.push(nw[1]);save();$('party').hidden=false;$('pbody').innerHTML=`<div class="em">🎉${nw[0]}</div><b>وسام جديد</b><div>${nw[1]}</div>`}
+}
+function setup(){
+$('liturgy').after($('today'),$('noteBox'));
+const row=document.createElement('div'),side=document.createElement('div');row.id='trow';side.id='side';side.className='card';$('today').before(row);row.append($('today'),side);
+const fin=document.createElement('div');fin.id='fin';fin.className='card';fin.hidden=true;row.after(fin);
+const dl=$('dc').closest('label');dl.id='dctop';dl.className='row card';row.before(dl);
+$('pclose').onclick=()=>$('party').hidden=true;
+document.addEventListener('change',e=>{const x=e.target;
+if(x.dataset.c){const[i,j]=x.dataset.c.split(':').map(Number);mark(i,j,x.checked)}
+else if(x.dataset.i&&!x.checked)delete chs()[x.dataset.i];
+else if(x.id==='note'){S.notes??={};x.value.trim()?S.notes[key()]=x.value:delete S.notes[key()]}},true);
+for(const[a,e]of Object.entries({'خلصت قراءة النهارده':'I finished today’s reading','برافو! خلصت قراءة اليوم':'Well done! Today’s reading is finished','الحقني (متأخر':'Catch me up (behind','تعويض النهارده':'Today’s catch-up','تأملي':'My reflection','تأملاتي':'Reflections','الأوسمة':'Badges','أول يوم':'First day','التوراة':'Torah','الأناجيل':'Gospels','ختام القديم':'Old Testament done','ختام الجديد':'New Testament done','الكتاب كله':'Whole Bible','وسام جديد':'New badge','تمام':'OK','تقدمك متزامن':'Progress synced','المزامنة فشلت، محفوظ على الجهاز':'Sync failed; saved on this device','المزامنة مش متاحة':'Sync unavailable'}))MAP.set(a,e);
+MAP.set('(طوبيا، يهوديت، المكابيين…)','(Tobit, Judith, Maccabees…)');
+MAP.set('إنجازك كل شهر','Monthly progress');MAP.set('أسبوع متواصل','7-day streak');MAP.set('مثابرة شهر','30-day streak');MAP.set('مثابرة 100','100-day streak');MAP.set('شهر كامل','Full month');MAP.set('ربع الطريق','Quarter way');MAP.set('نص الطريق','Halfway');MAP.set('تلات ترباع الطريق','Three quarters');MAP.set('أول سفر','First book');MAP.set('10 أسفار','10 books');MAP.set('40 سفر','40 books');MAP.set('أول تأمل','First reflection');MAP.set('30 تأمل','30 reflections');
+RX=makeRX();
+}
+const ym=d=>{const s=date(0);return Math.min(11,(d.getFullYear()-s.getFullYear())*12+d.getMonth()-s.getMonth()-(d.getDate()<s.getDate()?1:0))};
+function months(){const m=[];for(let i=0;i<365;i++){const k=ym(date(i)),l=m[m.length-1];l&&l.k===k?l.ids.push(i):m.push({k,ids:[i]})}return m}
+const mname=i=>{if(date(0).getDate()===1)return date(i).toLocaleDateString(loc(),{month:'long',year:'numeric'});const g=months().find(g=>g.ids.includes(i)),f=x=>date(x).toLocaleDateString(loc(),{day:'numeric',month:'short'});return f(g.ids[0])+' – '+f(g.ids[g.ids.length-1])};
+let month=null,pick=null;
+function render(){
+const streams=books(S.dc).map(flat);
+const days=Array.from({length:365},(_,i)=>streams.map(s=>s.slice(Math.floor(i*s.length/365),Math.floor((i+1)*s.length/365))));
+const done=new Set(S.done[S.dc?'b':'a']);
+const total=streams[0].length;
+const read=[...done].reduce((t,i)=>t+days[i][0].length,0);
+const t=Math.round((new Date().setHours(12,0,0,0)-date(0))/864e5);
+const pct=(read/total*100).toFixed(1);
+$('pct').textContent=pct+'%';$('ring').style.setProperty('--p',pct);
+const all=days.flatMap((d,i)=>d[0].map(c=>[c[0],done.has(i)]));
+const cut=all.findIndex(c=>c[0]==='متى');
+const D=['طوبيا','يهوديت','حكمة سليمان','يشوع بن سيراخ','باروخ','المكابيين الأول','المكابيين الثاني'];
+$('dcbox').hidden=!S.dc;
+for(const[id,name,part]of[['ot','العهد القديم',all.slice(0,cut).filter(c=>!D.includes(c[0]))],['dcp','الأسفار القانونية الثانية',all.filter(c=>D.includes(c[0]))],['nt','العهد الجديد',all.slice(cut)]]){const r=part.filter(c=>c[1]).length;$(id).textContent=`${name}: ${r} من ${part.length}`;$(id+'b').style.width=r/part.length*100+'%'}
+const due=Math.max(0,Math.min(365,t));
+let late=0;for(let i=0;i<due;i++)if(!done.has(i))late++;
+let streak=0,j=Math.min(364,t);if(!done.has(j))j--;while(j>=0&&done.has(j)){streak++;j--}
+$('tiles').innerHTML=[['🔥',streak,'أيام ورا بعض'],['✅',done.size,'يوم من 365'],['📖',read,'أصحاح من '+total],['⏳',late,'أيام متأخرة']].map(([e,n,l])=>`<div class="card">${e}<b>${n}</b><span class="mut">${l}</span></div>`).join('');
+const M=months();const seg=M.map(g=>{let c=0,r=0,q=0;for(const i of g.ids){const k=days[i][0].length;q+=k;if(done.has(i)){c++;r+=k}}return{a:g.ids[0],n:g.ids.length,c,r,q}});
+const cur=Math.max(0,M.findIndex(g=>g.k===ym(date(Math.max(0,Math.min(364,t))))));const p=Math.min(pick??cur,seg.length-1);
+$('cols').innerHTML=seg.map((g,m)=>`<button data-m="${m}" class="${m===p?'sel':''}"><small>${Math.round(g.c/g.n*100)}%</small><span><i style="height:${g.c/g.n*100}%"></i></span><small>${date(g.a).getMonth()+1}</small></button>`).join('');
+const g=seg[p];
+$('info').innerHTML=`<b>${mname(g.a)}</b><br>${g.c} من ${g.n} يوم · ${g.r} من ${g.q} أصحاح`;
+const B=new Map();for(const[n,ok]of all){const b=B.get(n)||[0,0];b[0]+=ok;b[1]++;B.set(n,b)}
+const list=[...B];
+const left=total-read,rest=365-due;
+const commit=due?Math.round((due-late)/due*100)+'%':'—';
+const end=due&&read?date(Math.ceil(total/(read/due))-1).toLocaleDateString(loc(),{day:'numeric',month:'short',year:'numeric'}):'—';
+$('kpi').innerHTML=[['🏆',list.filter(([,b])=>b[0]===b[1]).length+' / '+list.length,'أسفار خلصت'],['📚',list.filter(([,b])=>b[0]&&b[0]<b[1]).length,'أسفار شغال فيها'],['📜',left,'أصحاح فاضل'],['🎯',commit,'الالتزام بالخطة'],['⚡',rest?(left/rest).toFixed(1):'—','أصحاح في اليوم عشان تخلص في ميعادك'],['🏁',end,'ميعاد الختام المتوقع']].map(([e,n,l])=>`<div class="card">${e}<b>${n}</b><span class="mut">${l}</span></div>`).join('');
+const DC=['طوبيا','يهوديت','حكمة سليمان','يشوع بن سيراخ','باروخ','المكابيين الأول','المكابيين الثاني'];
+const nti=list.findIndex(([n])=>n==='متى');
+const G=[['العهد القديم',[]],['العهد الجديد',[]],['الأسفار القانونية الثانية',[]]];
+list.forEach(([n,v],i)=>G[DC.includes(n)?2:i>=nti?1:0][1].push([i+1,n,v]));
+$('books').innerHTML=G.filter(([,a])=>a.length).map(([title,a])=>`<h2 style="margin-top:14px">${title} <span class="mut">(${a.filter(([,,v])=>v[0]===v[1]).length} / ${a.length})</span></h2>`+a.map(([i,n,[r,c]])=>`<div class="${r===c?'full':''}"><div class="bk"><span>${i}. ${n}${r===c?' ✅':''}</span><span class="mut">${r} / ${c} · ${Math.round(r/c*100)}%</span></div><div class="bar"><i style="width:${r/c*100}%"></i></div></div>`).join('')).join('');
+const V=[['سِرَاجٌ لِرِجْلِي كَلاَمُكَ وَنُورٌ لِسَبِيلِي','مزمور 119: 105'],['لَيْسَ بِالْخُبْزِ وَحْدَهُ يَحْيَا الإِنْسَانُ، بَلْ بِكُلِّ كَلِمَةٍ تَخْرُجُ مِنْ فَمِ اللهِ','متى 4: 4'],['يَبِسَ الْعُشْبُ، ذَبُلَ الزَّهْرُ. وَأَمَّا كَلِمَةُ إِلهِنَا فَتَثْبُتُ إِلَى الأَبَدِ','إشعياء 40: 8'],['كُلُّ الْكِتَابِ هُوَ مُوحًى بِهِ مِنَ اللهِ، وَنَافِعٌ لِلتَّعْلِيمِ','2 تيموثاوس 3: 16']];
+const v=V[((t%V.length)+V.length)%V.length];const E=[['Thy word is a lamp unto my feet, and a light unto my path.','Psalm 119:105'],['Man shall not live by bread alone, but by every word that proceedeth out of the mouth of God.','Matthew 4:4'],['The grass withereth, the flower fadeth: but the word of our God shall stand for ever.','Isaiah 40:8'],['All scripture is given by inspiration of God, and is profitable for doctrine.','2 Timothy 3:16']];
+const q=S.lang==='en'?E[V.indexOf(v)]:v;$('verse').innerHTML=`«${q[0]}»<cite>${q[1]}</cite>`;
+const row=(i,c)=>`<label class="row ${c}"><input type="checkbox" data-i="${i}" ${done.has(i)?'checked':''}><span><b>يوم ${i+1}</b> <span class="mut">${fmt(date(i))}</span><br>${days[i].filter(x=>x.length).map(text).join(' + ')}<br><span class="mut">💡 ${sum(days[i][0])}</span></span></label>`;
+$('today').innerHTML='<h2>📖 قراءة النهارده</h2>'+(t<0?`<b>هتبدأ بعد ${-t} يوم</b>${row(0,'')}`:t>364?'<b>فترة الخطة خلصت</b>':`${row(t,'')}`);
+const MM=months();if(month===null)month=Math.max(0,MM.findIndex(g=>g.k===ym(date(Math.min(364,due)))));
+$('month').innerHTML=MM.map((g,m)=>`<option value="${m}" ${m===month?'selected':''}>${mname(g.ids[0])}</option>`).join('');
+let h='';for(const i of MM[month].ids)h+=row(i,i===t?'today':'');
+$('list').innerHTML=h;
+$('start').value=S.start;$('dc').checked=S.dc;more(days,done,t);paint();extra();
+}
+document.addEventListener('change',e=>{const x=e.target;
+if(x.dataset.i){const k=S.dc?'b':'a',s=new Set(S.done[k]);x.checked?s.add(+x.dataset.i):s.delete(+x.dataset.i);S.done[k]=[...s]}
+else if(x.id==='start'&&x.value){S.start=x.value;month=null}
+else if(x.id==='dc'){S.dc=x.checked}
+else if(x.id==='month')month=+x.value;
+save();render()});
+$('cols').addEventListener('click',e=>{const b=e.target.closest('button');if(b){pick=+b.dataset.m;render()}});
+$('theme').onclick=()=>{S.theme=dark()?'light':'dark';save();render()};
+$('lang').onclick=()=>{S.lang=S.lang==='en'?'ar':'en';save();render()};
+setup();
+render();
+function tab(){const h=['#dash','#notes'].includes(location.hash)?location.hash:'#home';for(const x of['home','dash','notes'])$(x).hidden=h!=='#'+x;document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('on',a.hash===h))}
+addEventListener('hashchange',tab);tab();
+</script>
+</body>
+</html>
